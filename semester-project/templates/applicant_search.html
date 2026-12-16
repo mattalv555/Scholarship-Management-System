@@ -1,0 +1,90 @@
+<!-- templates/applicant_search.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            color: white;
+        }
+
+        h2, h3 {
+            color: #0C2340;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input, button {
+            padding: 0.5rem;
+            margin: 1rem 0;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #0C2340;
+        }
+
+        button {
+            background-color: #AB0520;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0C2340;
+        }
+
+        a {
+            color: #0C2340;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            color: red;
+        }
+    </style>
+    <title>Search Applications</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Search Scholarship Applications</h2>
+        <form action="/search_applicantsID" method="POST">
+            <label for="scholarship_id">Enter Scholarship ID:</label>
+            <input type="text" id="scholarship_id" name="scholarship_id" required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if applicants %}
+            <h3>Applicants:</h3>
+            <ul>
+                {% for applicant in applicants %}
+                    <li>
+                        <a href="/view_applicant/{{ loop.index0 }}?scholarship_id={{ scholarship_id }}">
+                            {{ applicant['Applicant First Name'] }} {{ applicant['Applicant Last Name'] }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% elif not_found %}
+            <p>No applicants found for this Scholarship ID.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

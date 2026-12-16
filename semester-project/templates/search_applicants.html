@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Scholarship Applicants</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #AB0520; /* UA Red */
+        }
+
+        form {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        label {
+            font-size: 18px;
+            margin-right: 10px;
+            color: #0C2340; /* UA Navy */
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #AB0520; /* UA Red */
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #8a041a;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Search Scholarship Applicants</h2>
+    <form action="/search_applicants" method="POST">
+        <label for="scholarship_id">Enter Scholarship ID:</label>
+        <input type="text" id="scholarship_id" name="scholarship_id" required>
+        <button type="submit">Generate Report</button>
+    </form>
+
+    {% if not_found %}
+        <p style="color: red;">No applicants found for the given Scholarship ID.</p>
+    {% endif %}
+</body>
+</html>

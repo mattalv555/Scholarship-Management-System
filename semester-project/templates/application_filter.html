@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2, h3 {
+            color: #0C2340;
+            text-align: center;
+        }
+
+        form {
+            margin-top: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #0C2340;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            border: 1px solid #0C2340;
+        }
+
+        button {
+            background-color: #AB0520;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0C2340;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border: 1px solid #0C2340;
+        }
+
+        th {
+            background-color: #0C2340;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f4f4f4;
+        }
+    </style>
+    <title>Filter Applications</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Filter Applications</h2>
+
+        <form method="POST" action="/filter_applications">
+            {% for field in [
+                'Scholarship ID', 'Applicant First Name', 'Applicant Last Name', 'Applicant Pronoun',
+                'Applicant ID', 'Applicant Net ID', 'Major', 'Minor', 'GPA', 'Year', 'Ethnicity',
+                'Academic Achievements', 'Financial Info', 'Written Essay', 'Work Experience'
+            ] %}
+                <label for="{{ field }}">{{ field }}</label><br>
+                <input type="text" name="{{ field }}" value="{{ filters.get(field, '') }}"><br><br>
+            {% endfor %}
+            <button type="submit">Apply Filters</button>
+        </form>
+
+        <h3>Filtered Results</h3>
+        {% if applications %}
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in applications[0].keys() %}
+                            <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                        <tr>
+                            {% for value in app.values() %}
+                                <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No applications found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

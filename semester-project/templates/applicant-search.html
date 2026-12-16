@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applicant Search - University of Arizona</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            font-family: Arial, sans-serif;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between; /* Ensure title and button are spaced out */
+            align-items: center; /* Vertically center them */
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .title {
+            font-family: "Times New Roman", serif;
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            flex-grow: 1; /* Allow the title to take available space */
+            text-align: center;
+        }
+
+        .back-button a {
+            padding: 10px 20px;
+            background-color: #0C2340;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #8B041A;
+        }
+
+        .search-bar {
+            margin-top: 20px;
+        }
+
+        .search-bar input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+            margin-right: 10px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .search-bar input:focus {
+            background-color: #fff;
+            border-color: #AB0520;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 10px;
+            background: #AB0520;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #8B041A;
+        }
+
+        .applicants {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .applicant {
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .applicant a {
+            text-decoration: none;
+            color: #0C2340;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .applicant a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="title">Scholarship Universe</div>
+        <div class="back-button">
+
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <form method="POST">
+            <input type="text" name="query" placeholder="Search for applicants..." value="{{ query or '' }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <h3>{{ 'Showing results for: ' + query if query else 'All Applicants' }}</h3>
+
+    <div class="applicants">
+        {% if applicants %}
+            {% for applicant in applicants %}
+                <div class="applicant">
+                    <p><a href="{{ url_for('applicant_detail_admin', full_name=applicant['Full Name']) }}">{{ applicant['Full Name'] }}</a></p>
+                    <p>Student ID: {{ applicant['Student ID'] }}</p>
+                    <p>Major: {{ applicant['Major'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No applicants found.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

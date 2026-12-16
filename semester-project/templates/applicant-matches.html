@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applicant Matches</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        li {
+            background: white;
+            color: black;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        strong {
+            color: #0C2340;
+        }
+
+        p {
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        button {
+            background-color: #AB0520;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #8B041A;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Scholarships Matching {{ applicant['Applicant First Name'] }} {{ applicant['Applicant Last Name'] }}'s GPA ({{ applicant['GPA'] }})</h1>
+
+    {% if scholarships %}
+        <ul>
+            {% for sch in scholarships %}
+                <li>
+                    <strong>{{ sch['Name'] }}</strong> — GPA Requirement: {{ sch['Required GPA'] }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No scholarships found that match your GPA.</p>
+    {% endif %}
+
+    <div class="btn-container">
+        <a href="/index"><button>← Back to Home</button></a>
+    </div>
+</body>
+</html>

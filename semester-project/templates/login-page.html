@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Login - University of Arizona</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .title {
+            font-family: "Times New Roman", serif;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+            color: black;
+        }
+
+        .login-container h2 {
+            margin-bottom: 1.5rem;
+            color: #0C2340;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: #AB0520;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #8B041A;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Scholarship Universe</div>
+    {% if success_message %}
+        <div class="flash-message">
+            <p>{{ success_message }}</p>
+        </div>
+    {% endif %}
+    <div class="login-container">
+        <h2>Scholarship Login</h2>
+        <form action="/login" method="post">
+            <input type="text" class="input-field" name="username" placeholder="Username">
+            <input type="password" class="input-field" name="password" placeholder="Password">
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+        <div class="signup-link">
+            <a href="{{ url_for('create_user_account') }}">Don't have an account? Create one here</a>
+        </div>
+    </div>
+</body>
+</html>

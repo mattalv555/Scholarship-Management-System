@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename= 'css/scholarship_review.css') }}">
+    <title>Scholarship Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #AB0520; /* University of Arizona Red */
+        }
+
+        h3 {
+            color: #0C2340; /* University of Arizona Navy */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0C2340; /* University of Arizona Navy */
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .button {
+            background-color: #AB0520; /* University of Arizona Red */
+            color: white;
+        }
+
+        .button:hover {
+            background-color: #9c0420; /* Darker Red */
+        }
+
+        .button:focus {
+            outline: none;
+        }
+
+        .container {
+            margin-bottom: 30px;
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Scholarship Review</h1>
+        <h3>Applicants:</h3>
+        <table id="applicants">
+            <tr>
+                <th>Applicant Name</th>
+                <th>Applicant Major</th>
+                <th>Applicant GPA</th>
+                <th>Match Score</th>
+                <th>Action</th> <!-- New column -->
+            </tr>
+            {% for applicant in applications %}
+                {% if applicant["Scholarship ID"] == id %}
+                    <tr>
+                        <td>{{ applicant["Applicant Name"] }}</td>
+                        <td>{{ applicant["Applicant Major"] }}</td>
+                        <td>{{ applicant["Applicant GPA"] }}</td>
+                        <td>{{ applicant["Match Score"] }}</td>
+                        <td>
+                            <form action="/review-decision" method="POST" style="display:inline;">
+                                <input type="hidden" name="applicant_name" value="{{ applicant['Applicant Name'] }}">
+                                <input type="hidden" name="decision" value="approve">
+                                <button type="submit" class="button">Approve</button>
+                            </form>
+                            <form action="/review-decision" method="POST" style="display:inline;">
+                                <input type="hidden" name="applicant_name" value="{{ applicant['Applicant Name'] }}">
+                                <input type="hidden" name="decision" value="deny">
+                                <button type="submit" class="button">Deny</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="container">
+        <h3>Filters</h3>
+        <table id="filters">
+            <tr>
+                <td>Applicant Major:</td>
+                <td>
+                    <input type="text" id="major">
+                </td>
+            </tr>
+            <tr>
+                <td>Minimum GPA:</td>
+                <td>
+                    <input type="number" id="minimumGPA" step="0.01">
+                </td>
+            </tr>
+            <tr>
+                <td>Minimum Match Score:</td>
+                <td>
+                    <input type="number" id="matchScore">
+                </td>
+            </tr>
+        </table>
+        <button class="button" onclick="applyFilters()">Apply Filters</button>
+    </div>
+
+    <a href="/scholarship-review-step1">
+        <button class="button">Return</button>
+    </a>
+
+    <script>
+        function applyFilters() {
+            var majorFilter, gpaFilter, msFilter, table, tr, i, majorTD, gpaTD, msTD, majorValue, gpaValue, msValue;
+            majorFilter = document.getElementById("major").value.toLowerCase();
+            gpaFilter = parseFloat(document.getElementById("minimumGPA").value) || 0;
+            msFilter = parseInt(document.getElementById("matchScore").value) || 0;
+            table = document.getElementById("applicants");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 1; i < tr.length; i++) {
+                majorTD = tr[i].getElementsByTagName("td")[1].innerText;
+                gpaTD = tr[i].getElementsByTagName("td")[2].innerText;
+                msTD = tr[i].getElementsByTagName("td")[3].innerText;
+                if (
+                    (!majorFilter || majorTD.toLowerCase().includes(majorFilter)) &&
+                    (Number(gpaTD) >= gpaFilter) &&
+                    (Number(msTD) >= msFilter)
+                ) {
+                    tr[i].style.display = "";
+                }
+                else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

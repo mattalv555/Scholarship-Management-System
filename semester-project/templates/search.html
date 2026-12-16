@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Scholarship</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #AB0520; /* University of Arizona Red */
+        }
+
+        h3 {
+            color: #0C2340; /* University of Arizona Navy */
+        }
+
+        form {
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        label {
+            font-size: 18px;
+            margin-right: 10px;
+            color: #0C2340; /* University of Arizona Navy */
+        }
+
+        input[type="text"] {
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            background-color: #AB0520; /* University of Arizona Red */
+            color: white;
+        }
+
+        button:hover {
+            background-color: #9c0420; /* Darker Red */
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        p {
+            color: #AB0520; /* University of Arizona Red */
+            font-size: 16px;
+            text-align: center;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #0C2340; /* University of Arizona Navy */
+        }
+    </style>
+</head>
+<body>
+    <h2>Search Scholarship to Edit</h2>
+
+    <form action="/search" method="POST">
+        <label for="name">Enter Scholarship Name:</label>
+        <input type="text" id="name" name="name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if not_found %}
+        <p>Scholarship not found. Try again.</p>
+    {% endif %}
+
+    <h3>All Scholarships</h3>
+    <ul>
+        {% for scholarship in all_scholarships %}
+            <li>{{ scholarship }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

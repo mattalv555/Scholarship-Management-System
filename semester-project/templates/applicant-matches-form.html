@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            color: white;
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #0C2340;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        label {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.8rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 1.5rem;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #AB0520;
+            color: white;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0C2340;
+            transform: scale(1.05);
+        }
+
+        a button {
+            background-color: #3399FF;
+            margin-top: 1rem;
+            width: auto;
+            text-align: center;
+        }
+
+        a button:hover {
+            background-color: #0C2340;
+        }
+    </style>
+    <title>Find Applicant Matches</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Find Scholarships Based on GPA</h2>
+        <form action="/applicant-matches/results" method="post">
+            <label for="applicant_name">Enter your full name:</label>
+            <input type="text" id="applicant_name" name="applicant_name" placeholder="First Last" required>
+            <button type="submit">Find Matches</button>
+        </form>
+        <a href="/index"><button>Back to Home</button></a>
+    </div>
+</body>
+</html>

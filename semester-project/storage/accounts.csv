@@ -1,0 +1,10 @@
+UserName,Password,Security Question 1,Security Question 1 Answer,Security Question 2,Security Question 2 Answer,First Name,Last Name,Net ID,Phone Number,Email Address,User Type
+q,q,q,q,q,q,q,q,q,q,q@gh.com,Student
+admin,admin,SecQue1,SecAns1,SecQue2,SecAns2,AdminFirstName,AdminLastName,1,1,admin@admin.com,System Admin
+e,e,e,e,e,e,e,e,e,e,e@gh.com,Student
+alex,alex,1,1,1,1,1,1,1,1,1@2g.com,System Admin
+noah,noah,1,1,1,1,1,1,1,1,1@d,Scholarship Admin
+ej,ej,1,1,1,1,1,1,1,1,1@1,Scholarship Donor
+mat,mat,1,1,1,1,1,1,1,1,1@1,Student
+johndoe123,pass123,Pet's name,Fido,Favorite color,Blue,John,Doe,jd123,555-1234,john@example.com,Student
+Nat,jhgfdsdfg,dfgdsd,dsfgfdfd,fsdgfdfs,sedge,Natalie ,Lods,12345678,9834783844,Natalie@ghj.com,Scholarship Admin

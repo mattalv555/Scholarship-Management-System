@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename= 'css/scholarship_review.css') }}">
+    <title>Scholarship Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #AB0520; /* University of Arizona Red */
+        }
+
+        h3 {
+            text-align: center;
+            color: #0C2340; /* University of Arizona Navy */
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0C2340; /* University of Arizona Navy */
+            font-size: 1.1em;
+        }
+
+        a:hover {
+            color: #AB0520; /* University of Arizona Red */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Scholarship Review</h1>
+        <h3>Select a scholarship to view the applicants of:</h3>
+        <ul>
+            {% for scholarship in scholarships %}
+                <li>
+                    <a href="{{ url_for('scholarship_review_step2', id=scholarship['Scholarship ID']) }}">
+                        {{ scholarship['Scholarship ID'] }}. {{ scholarship['Name'] }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

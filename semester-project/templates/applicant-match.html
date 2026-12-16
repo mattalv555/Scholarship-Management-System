@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicant Match Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/applicant-match.css') }}">
+</head>
+<body>
+    <h1>Scholarship Applicant Matches</h1>
+
+    {% if results %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Scholarship ID</th>
+                    <th>Scholarship Name</th>
+                    <th>Applicant Name</th>
+                    <th>Major</th>
+                    <th>GPA</th>
+                    <th>Match Score</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    <td>{{ row["Scholarship ID"] }}</td>
+                    <td>{{ row["Scholarship Name"] }}</td>
+                    <td>{{ row["Applicant Name"] }}</td>
+                    <td>{{ row["Applicant Major"] }}</td>
+                    <td>{{ row["Applicant GPA"] }}</td>
+                    <td>{{ row["Match Score"] }}</td>
+                    <td>
+                        <form action="{{ url_for('scholarship_report', scholarship_id=row['Scholarship ID']) }}" method="get">
+                            <button type="submit">View Report</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No matches found.</p>
+    {% endif %}
+</body>
+</html>

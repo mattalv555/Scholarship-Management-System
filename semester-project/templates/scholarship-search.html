@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Search - University of Arizona</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            font-family: Arial, sans-serif;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .title {
+            font-family: "Times New Roman", serif;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 300px;
+            margin-right: 10px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .search-bar input:focus {
+            background-color: #fff;
+            border-color: #AB0520;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 10px;
+            background: #AB0520;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #8B041A;
+        }
+
+        .scholarships {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .scholarship {
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #AB0520;
+        }
+
+        .scholarship a {
+            text-decoration: none;
+            color: #0C2340;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .scholarship a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Scholarship Universe</div>
+
+    <div class="search-bar">
+        <form method="POST">
+            <input type="text" id="search-input" name="query" placeholder="Search for scholarships..." value="{{ query or '' }}" autocomplete="off">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <h3>{{ 'Showing results for: ' + query if query else 'All Scholarships' }}</h3>
+
+    <div class="scholarships">
+        {% if scholarships %}
+            {% for scholarship in scholarships %}
+                <div class="scholarship">
+                    <p><a href="{{ url_for('scholarship_detail_admin', name=scholarship['Name']) }}">{{ scholarship['Name'] }}</a></p>
+                    <p>{{ scholarship['Description'] }}</p>
+                    <p class="amount">{{ scholarship['Amount'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No scholarships found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

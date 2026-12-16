@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Scholarship</title>
+</head>
+<body>
+    <h2>Create Scholarship Form</h2>
+    <form action="/create-scholarship" method="POST">
+        <label for="name">Scholarship Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="amount">Scholarship Amount ($):</label>
+        <input type="number" id="amount" name="amount" required><br><br>
+
+        <label for="donor_name">Scholarship Donor Name:</label>
+        <input type="text" id="donor_name" name="donor_name" required><br><br>
+
+        <label for="donor_phone">Scholarship Donor Phone:</label>
+        <input type="tel" id="donor_phone" name="donor_phone" required><br><br>
+
+        <label for="donor_email">Scholarship Donor Email:</label>
+        <input type="email" id="donor_email" name="donor_email" required><br><br>
+
+        <label for="num_scholarships">Number of Scholarships Available:</label>
+        <input type="number" id="num_scholarships" name="num_scholarships" required><br><br>
+
+        <label for="required_majors">Required Majors (comma-separated):</label>
+        <input type="text" id="required_majors" name="required_majors" required><br><br>
+
+        <label for="required_gpa">Minimum Required GPA:</label>
+        <input type="number" step="0.01" id="required_gpa" name="required_gpa" required><br><br>
+
+        <label for="app_deadline">Application Deadline:</label>
+        <input type="date" id="app_deadline" name="app_deadline" required><br><br>
+
+        <label for="other_requirements">Other Requirements:</label>
+        <textarea id="other_requirements" name="other_requirements" rows = 4></textarea><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

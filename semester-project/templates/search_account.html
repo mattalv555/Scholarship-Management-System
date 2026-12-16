@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Account</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #AB0520; /* UA Red */
+        }
+
+        h3 {
+            color: #0C2340; /* UA Navy */
+        }
+
+        form {
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        label {
+            font-size: 18px;
+            margin-right: 10px;
+            color: #0C2340; /* UA Navy */
+        }
+
+        input[type="text"] {
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #AB0520; /* UA Red */
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #9c0420; /* Darker Red */
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        p {
+            color: #AB0520;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #0C2340; /* UA Navy */
+        }
+    </style>
+</head>
+<body>
+    <h2>Search Account to Edit</h2>
+    <form action="/search_account" method="POST">
+        <label for="username">Enter Username:</label>
+        <input type="text" id="username" name="username" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if not_found %}
+        <p>Account not found. Try again.</p>
+    {% endif %}
+
+    <h3>All Users (by username)</h3>
+    <ul>
+        {% for user in all_usernames %}
+            <li>{{ user }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

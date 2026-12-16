@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report: {{ scholarship_name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            color: #AB0520; /* University of Arizona Red */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        th {
+            background-color: #0C2340; /* University of Arizona Navy */
+            color: white;
+        }
+
+        td {
+            background-color: #f9f9f9;
+        }
+
+        p {
+            text-align: center;
+            color: #AB0520; /* University of Arizona Red */
+        }
+    </style>
+</head>
+<body>
+    <h1>Applicant Report for "{{ scholarship_name }}" (ID: {{ scholarship_id }})</h1>
+
+    {% if applicants %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Applicant Name</th>
+                    <th>Major</th>
+                    <th>GPA</th>
+                    <th>Match Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applicants %}
+                <tr>
+                    <td>{{ app["Applicant Name"] }}</td>
+                    <td>{{ app["Applicant Major"] }}</td>
+                    <td>{{ app["Applicant GPA"] }}</td>
+                    <td>{{ app["Match Score"] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No matching applicants for this scholarship.</p>
+    {% endif %}
+</body>
+</html>

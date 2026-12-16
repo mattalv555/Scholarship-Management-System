@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Scholarship Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0C2340; /* UA Navy */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .scholarship-info {
+            background-color: #f8f8f8;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .scholarship-info h3 {
+            color: #AB0520; /* UA Red */
+        }
+
+        .scholarship-info p {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        form {
+            margin-top: 2rem;
+        }
+
+        form div {
+            margin-bottom: 1rem;
+        }
+
+        form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        form input, form textarea, form select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        form button {
+            background-color: #0C2340; /* UA Navy */
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        form button:hover {
+            background-color: #AB0520; /* UA Red */
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #0C2340;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Scholarship Application</h2>
+
+        <!-- Display Scholarship Information -->
+        <div class="scholarship-info">
+            <h3>Scholarship Details</h3>
+            <p><strong>Scholarship Name:</strong> {{ scholarship_data.name }}</p>
+            <p><strong>Amount:</strong> ${{ scholarship_data.amount }}</p>
+            <p><strong>Description:</strong> {{ scholarship_data.description }}</p>
+            <p><strong>Application Deadline:</strong> {{ scholarship_data.deadline }}</p>
+        </div>
+
+        <!-- Form to Submit Application -->
+        <form action="/student-app" method="post" onsubmit="return validateForm()">
+            <!-- Hidden Input to Store Scholarship ID -->
+            <input type="hidden" name="scholarship_id" value="{{ scholarship_id }}">
+
+            <!-- Other form fields -->
+            <div>
+                <label for="first_name">First Name:</label>
+                <input type="text" id="first_name" name="first_name" required>
+            </div>
+            <div>
+                <label for="last_name">Last Name:</label>
+                <input type="text" id="last_name" name="last_name" required>
+            </div>
+            <div>
+                <label for="pronoun">Pronouns:</label>
+                <input type="text" id="pronoun" name="pronoun" required>
+            </div>
+            <div>
+                <label for="student_id">Student ID:</label>
+                <input type="text" id="student_id" name="student_id" required>
+            </div>
+            <div>
+                <label for="net_id">Net ID:</label>
+                <input type="text" id="net_id" name="net_id" required>
+            </div>
+            <div>
+                <label for="degree_major">Degree Major:</label>
+                <input type="text" id="degree_major" name="degree_major" required>
+            </div>
+            <div>
+                <label for="degree_minor">Degree Minor:</label>
+                <input type="text" id="degree_minor" name="degree_minor">
+            </div>
+            <div>
+                <label for="gpa">GPA:</label>
+                <input type="number" id="gpa" name="gpa" step="0.1" min="0" max="4.0" required>
+            </div>
+            <div>
+                <label for="year">Year:</label>
+                <input type="text" id="year" name="year" required>
+            </div>
+            <div>
+                <label for="ethnicity">Ethnicity:</label>
+                <input type="text" id="ethnicity" name="ethnicity">
+            </div>
+            <div>
+                <label for="academic_achievements">Academic Achievements:</label>
+                <textarea id="academic_achievements" name="academic_achievements"></textarea>
+            </div>
+            <div>
+                <label for="financial_info">Financial Information:</label>
+                <textarea id="financial_info" name="financial_info"></textarea>
+            </div>
+            <div>
+                <label for="written_essays">Written Essays:</label>
+                <textarea id="written_essays" name="written_essays"></textarea>
+            </div>
+            <div>
+                <label for="work_experience">Work Experience:</label>
+                <textarea id="work_experience" name="work_experience"></textarea>
+            </div>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <a href="/scholarships-apply" class="back-link">Return to Scholarships</a>
+    </div>
+
+    <script>
+        // Add any form validation logic if necessary
+        function validateForm() {
+            // Example validation: Ensure required fields are filled
+            const fields = ['first_name', 'last_name', 'gpa', 'year'];
+            for (let field of fields) {
+                if (document.getElementById(field).value.trim() === '') {
+                    alert('Please fill in all required fields.');
+                    return false;
+                }
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

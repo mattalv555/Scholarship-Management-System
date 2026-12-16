@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename= 'css/scholarships.css') }}">
+    <title>Available Scholarships</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #AB0520; /* University of Arizona Red */
+        }
+
+        h3 {
+            color: #0C2340; /* University of Arizona Navy */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0C2340; /* University of Arizona Navy */
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .button {
+            background-color: #AB0520; /* University of Arizona Red */
+            color: white;
+        }
+
+        .button:hover {
+            background-color: #9c0420; /* Darker Red */
+        }
+
+        .button:focus {
+            outline: none;
+        }
+
+        .container {
+            margin-bottom: 30px;
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 6px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Scholarships</h1>
+    <div class="container">
+        <table id="scholarships">
+            <tr>
+                <th>Scholarship Name</th>
+                <th>Amount</th>
+                <th>Donor</th>
+                <th>Number of Available Scholarships</th>
+                <th>Major</th>
+                <th>Required GPA</th>
+                <th>Application Deadline</th>
+                {% if role == "ADMIN" %}
+                    <th>Actions</th>
+                {% endif %}
+            </tr>
+            {% for scholarship in scholarships %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('scholarship_detail', name=scholarship['Name']) }}" style="color: #0C2340;">
+                            {{ scholarship['Name'] }}
+                        </a>
+                    </td>
+                    <td>${{ scholarship['Amount'] }}</td>
+                    <td>{{ scholarship['Donor Full Name'] }}</td>
+                    <td>{{ scholarship['Number of Available Scholarships'] }}</td>
+                    <td>{{ scholarship['Major'] }}</td>
+                    <td>{{ scholarship['Required GPA'] }}</td>
+                    <td>{{ scholarship['Application Deadline'] }}</td>
+                    {% if role == "ADMIN" %}
+                        <td>
+                            <div style="display: flex;">
+                                <form method="get" action="{{ url_for('application_form') }}">
+                                    <input type="hidden" name="edit_id" value="{{ scholarship['Scholarship ID'] }}">
+                                    <button class="button" type="submit">Edit</button>
+                                </form>
+                                <form method="get" action="{{ url_for('application_form') }}">
+                                    <input type="hidden" name="duplicate_id" value="{{ scholarship['Scholarship ID'] }}">
+                                    <button class="button" type="submit">Duplicate</button>
+                                </form>
+                            </div>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <br>
+        <table id="search">
+            <tr>
+                <td>Search:</td>
+                <td id="input">
+                    <input type="text" id="search">
+                </td>
+            </tr>
+        </table>
+        <br>
+        <button class="button" onclick="search()">Search</button>
+    </div>
+    <div class="container">
+        <h3>Filters</h3>
+        <table id="filters">
+            <tr>
+                <td>Amount Minimum:</td>
+                <td>
+                    <input type="number" id="amountMinimum">
+                </td>
+            </tr>
+            <tr>
+                <td>Minimum GPA:</td>
+                <td>
+                    <input type="number" id="minimumGPA" step="0.01">
+                </td>
+            </tr>
+            {% if role == "ADMIN" %}
+            <tr>
+                <td>Donor:</td>
+                <td>
+                    <input type="text" id="donor">
+                </td>
+            </tr>
+            {% endif %}
+        </table>
+        <button class="button" onclick="applyFilters()">Apply Filters</button>
+    </div>
+
+    <script>
+        function applyFilters() {
+            var amountFilter, gpaFilter, donorFilter, table, tr, i, amountTD, gpaTD, donorTD, amountValue, gpaValue, donorValue;
+            amountFilter = parseInt(document.getElementById("amountMinimum").value) || 0;
+            gpaFilter = parseFloat(document.getElementById("minimumGPA").value) || 5;
+            donorFilter = document.getElementById("donor") ? document.getElementById("donor").value : "";
+            table = document.getElementById("scholarships");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 1; i < tr.length; i++) {
+                amountTD = tr[i].getElementsByTagName("td")[1].innerText;
+                gpaTD = tr[i].getElementsByTagName("td")[5].innerText;
+                donorTD = tr[i].getElementsByTagName("td")[2].innerText;
+                if (
+                    (Number(gpaTD) <= gpaFilter) &&
+                    (Number(amountTD.substring(1, amountTD.length)) >= amountFilter) &&
+                    (donorTD.includes(donorFilter))
+                ) {
+                    tr[i].style.display = "";
+                }
+                else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+    <script>
+        function search() {
+            var searchFilter, table, tr, i, searchTD, searchValue;
+            searchFilter = document.getElementById("search") ? document.getElementById("search").value : "";
+            table = document.getElementById("scholarships");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 1; i < tr.length; i++) {
+                searchTD = tr[i].getElementsByTagName("td")[0].innerText;
+                if (searchTD.includes(searchFilter)) {
+                    tr[i].style.display = "";
+                }
+                else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

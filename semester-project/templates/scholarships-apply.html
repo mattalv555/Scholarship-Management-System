@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Scholarships</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0C2340; /* UA Navy */
+        }
+
+        .scholarship-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .scholarship-card h2 {
+            margin-top: 0;
+            color: #AB0520; /* UA Red */
+        }
+
+        .scholarship-details {
+            margin-bottom: 1rem;
+        }
+
+        .apply-link {
+            display: inline-block;
+            background-color: #0C2340;
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .apply-link:hover {
+            background-color: #AB0520;
+        }
+    </style>
+</head>
+<body>
+    <h1>Available Scholarships</h1>
+
+    {% for scholarship in scholarships %}
+    <div class="scholarship-card">
+        <h2>{{ scholarship.name }}</h2>
+        <div class="scholarship-details">
+            <p><strong>Amount:</strong> {{ scholarship.amount }}</p>
+            <p><strong>Description:</strong> {{ scholarship.description }}</p>
+            <p><strong>Application Deadline:</strong> {{ scholarship.deadline }}</p>
+        </div>
+        <a class="apply-link" href="{{ url_for('student_app', scholarship_id=scholarship.id) }}">Apply Now</a>
+    </div>
+    {% endfor %}
+</body>
+</html>

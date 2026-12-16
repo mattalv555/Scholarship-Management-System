@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applicant Detail - {{ applicant['Full Name'] }}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            font-family: Arial, sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            padding: 25px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1, h2 {
+            color: #AB0520;
+        }
+
+        .info-group {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #0C2340;
+        }
+
+        a.button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #AB0520;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a.button:hover {
+            background-color: #8B041A;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ applicant['Full Name'] }}</h1>
+        <div class="info-group"><span class="label">Scholarship ID:</span> {{ applicant['Scholarship ID'] }}</div>
+        <div class="info-group"><span class="label">Student ID:</span> {{ applicant['Student ID'] }}</div>
+        <div class="info-group"><span class="label">Major:</span> {{ applicant['Major'] }}</div>
+        <div class="info-group"><span class="label">Minor:</span> {{ applicant['Minor'] }}</div>
+        <div class="info-group"><span class="label">GPA:</span> {{ applicant['GPA'] }}</div>
+        <div class="info-group"><span class="label">Year:</span> {{ applicant['Year'] }}</div>
+        <div class="info-group"><span class="label">Pronoun:</span> {{ applicant['Pronoun'] }}</div>
+        <div class="info-group"><span class="label">Ethnicity:</span> {{ applicant['Ethnicity'] }}</div>
+        <div class="info-group"><span class="label">Academic Achievements:</span> {{ applicant['Achievements'] }}</div>
+        <div class="info-group"><span class="label">Financial Info:</span> {{ applicant['Financial Info'] }}</div>
+        <div class="info-group"><span class="label">Written Essay:</span> {{ applicant['Essay'] }}</div>
+        <div class="info-group"><span class="label">Work Experience:</span> {{ applicant['Work Experience'] }}</div>
+
+        <a href="/applicant-search" class="button">Back to Search</a>
+    </div>
+</body>
+</html>

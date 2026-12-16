@@ -1,0 +1,85 @@
+<!-- templates/view_applicant.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applicant Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #0C2340;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #AB0520;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        strong {
+            color: #AB0520;
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+            color: red;
+        }
+
+        a {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            background-color: #AB0520;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background-color: #8a041a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Applicant Details</h2>
+        {% if applicant %}
+            <ul>
+                {% for key, value in applicant.items() %}
+                    <li><strong>{{ key }}:</strong> {{ value }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Applicant not found.</p>
+        {% endif %}
+
+        <a href="/search_applicantsID">Back to Search</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create User Account</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            color: black;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 2rem;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #AB0520;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #8B041A;
+        }
+    </style>
+</head>
+<body>
+    <h1>Create a New Account</h1>
+    <form method="POST" action="{{ url_for('create_user_account') }}">
+        <label>Username:</label>
+        <input type="text" name="username" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <label>Security Question 1:</label>
+        <input type="text" name="security_question_1" required>
+
+        <label>Security Question 1 Answer:</label>
+        <input type="text" name="security_question_1_answer" required>
+
+        <label>Security Question 2:</label>
+        <input type="text" name="security_question_2" required>
+
+        <label>Security Question 2 Answer:</label>
+        <input type="text" name="security_question_2_answer" required>
+
+        <label>First Name:</label>
+        <input type="text" name="first_name" required>
+
+        <label>Last Name:</label>
+        <input type="text" name="last_name" required>
+
+        <label>Net ID:</label>
+        <input type="text" name="net_id" required>
+
+        <label>Phone Number:</label>
+        <input type="text" name="phone_number" required>
+
+        <label>Email Address:</label>
+        <input type="email" name="email" required>
+
+        <label>User Type:</label>
+        <select name="user_type" required>
+            <option value="Student">Student</option>
+            <option value="Scholarship Admin">Scholarship Admin</option>
+            <option value="Scholarship Donor">Scholarship Donor</option>
+        </select>
+
+        <button type="submit">Create Account</button>
+    </form>
+</body>
+</html>

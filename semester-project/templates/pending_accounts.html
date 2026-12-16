@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Accounts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        table {
+            width: 80%; /* Reduced width for better readability */
+            max-width: 1000px; /* Limits table width */
+            margin: 20px auto; /* Centers the table and adds vertical spacing */
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            table-layout: auto;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        th {
+            background-color: #AB0520; /* University of Arizona Red */
+            color: white;
+        }
+
+        td {
+            text-align: left;
+        }
+
+        h1 {
+            text-align: center;
+            color: #AB0520; /* University of Arizona Red */
+            margin-bottom: 20px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .approve, .deny {
+            padding: 8px 16px;
+            width: 100px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .approve {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .approve:hover {
+            background-color: #218838;
+        }
+
+        .deny {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .deny:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Pending Accounts</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>UserName</th>
+                    <th>Password</th>
+                    <th>Security Question 1</th>
+                    <th>Answer 1</th>
+                    <th>Security Question 2</th>
+                    <th>Answer 2</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Net ID</th>
+                    <th>Phone Number</th>
+                    <th>Email Address</th>
+                    <th>User Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for account in accounts %}
+                <tr>
+                    {% for item in account %}
+                    <td>{{ item }}</td>
+                    {% endfor %}
+                    <td class="button-container">
+                        <form action="{{ url_for('approve_account', username=account[0]) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="approve">Approve</button>
+                        </form>
+                        <form action="{{ url_for('deny_account', username=account[0]) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="deny">Deny</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

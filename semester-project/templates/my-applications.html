@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0C2340, #AB0520);
+            color: white;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+            color: #0C2340;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        button {
+            background-color: #AB0520;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0C2340;
+        }
+        a {
+            color: #AB0520;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Applications</h1>
+
+    {% if applications %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Scholarship Name</th>
+                    <th>GPA</th>
+                    <th>Major</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app["Scholarship Name"] }}</td>
+                    <td>{{ app["GPA"] }}</td>
+                    <td>{{ app["Major"] }}</td>
+                    <td>{{ app["Year"] }}</td>
+                    <td>{{ app.get("Status", "Pending") }}</td>
+                    <td>
+                        <form action="{{ url_for('edit_application') }}" method="get" style="display:inline;">
+                            <input type="hidden" name="applicant_id" value="{{ app['Applicant ID'] }}">
+                            <button type="submit">Edit</button>
+                        </form>
+                        <form action="{{ url_for('duplicate_application') }}" method="post" style="display:inline;">
+                            <input type="hidden" name="applicant_id" value="{{ app['Applicant ID'] }}">
+                            <button type="submit">Duplicate</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have not submitted any applications yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('student_home') }}">← Back to Home</a>
+</body>
+</html>
